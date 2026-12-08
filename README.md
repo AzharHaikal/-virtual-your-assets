@@ -249,7 +249,7 @@ Migrasi `V7__timezone_support.sql` mengonversi data lama (database development y
 - Lock otomatis berakhir; admin yang meng-aktifkan kembali member/admin (atau reset password admin) langsung membuka kunci.
 - Semua batas dapat diatur lewat env: `VYRA_PIN_MAX_ATTEMPTS`, `VYRA_PIN_LOCK_MINUTES`, `VYRA_OTP_LOCK_MINUTES`, `VYRA_OTP_RESEND_COOLDOWN_SECONDS`, `VYRA_ADMIN_MAX_ATTEMPTS`, `VYRA_ADMIN_LOCK_MINUTES`, `VYRA_RATE_LIMIT_ENABLED`.
 - Rate limit disimpan di **PostgreSQL** (`idp.rate_limit_bucket`, satu upsert atomik per request) sehingga **dibagi antar instance**; bila database gagal dipakai, request dihitung secara lokal (in-memory). `VYRA_RATE_LIMIT_STORE=memory` memaksa hitung lokal. Lock PIN/OTP/admin juga tersimpan di database.
-- Alamat klien diambil dari `X-Forwarded-For` (`FORWARD_HEADERS_STRATEGY=native`, default) — pastikan backend berada di belakang reverse proxy tepercaya.
+- Alamat klien diambil dari `X-Forwarded-For` (`FORWARD_HEADERS_STRATEGY=WEB_SERVER`, default; sejak Spring Boot 4.2 nilai lama `native` tidak berlaku lagi) — pastikan backend berada di belakang reverse proxy tepercaya.
 - Timeout database: `DB_LOCK_TIMEOUT_MS` (default 5000) dan `DB_STATEMENT_TIMEOUT_MS` (default 30000) dipasang di setiap koneksi; request yang menunggu baris terkunci terlalu lama dijawab `503 VYRA-ERR503` (bukan menggantung).
 - Ubah e-mail / nomor telepon: PIN **dan** OTP. OTP dikirim ke e-mail baru (atau e-mail saat ini bila hanya telepon yang berubah); perubahan baru berlaku setelah `POST /member/update-profile/verify`, dan sesi lain dihentikan.
 

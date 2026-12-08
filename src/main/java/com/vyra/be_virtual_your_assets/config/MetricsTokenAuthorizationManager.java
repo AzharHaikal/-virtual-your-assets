@@ -27,7 +27,7 @@ public class MetricsTokenAuthorizationManager implements AuthorizationManager<Re
     }
 
     @Override
-    public AuthorizationDecision check(Supplier<Authentication> authentication, RequestAuthorizationContext context) {
+    public AuthorizationDecision authorize(Supplier<? extends Authentication> authentication, RequestAuthorizationContext context) {
         return new AuthorizationDecision(matches(context.getRequest().getHeader(SecurityConstant.METRICS_TOKEN_HEADER)));
     }
 

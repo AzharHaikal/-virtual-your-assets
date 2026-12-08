@@ -1,6 +1,6 @@
 package com.vyra.be_virtual_your_assets.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.entity.Budget;
 import com.vyra.be_virtual_your_assets.entity.FinanceCategory;
 import com.vyra.be_virtual_your_assets.entity.Goal;

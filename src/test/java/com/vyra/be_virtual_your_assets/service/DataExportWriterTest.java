@@ -7,9 +7,7 @@ import com.vyra.be_virtual_your_assets.repository.GoalImageRepository;
 import com.vyra.be_virtual_your_assets.repository.MemberPhotoRepository;
 import java.time.LocalDateTime;
 import java.util.Optional;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.constant.AppLanguage;
 import com.vyra.be_virtual_your_assets.entity.Member;
 import com.vyra.be_virtual_your_assets.entity.MoodEntry;
@@ -62,7 +60,7 @@ class DataExportWriterTest {
         return new DataExportWriter(transactionRepository, categoryRepository, categoryService,
                 budgetRepository, moodEntryRepository, habitRepository, completionRepository, goalRepository,
                 milestoneRepository, progressLogRepository, goalImageRepository, memberPhotoRepository,
-                new ObjectMapper().registerModule(new JavaTimeModule()).disable(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS));
+                new ObjectMapper());
     }
 
     @Test

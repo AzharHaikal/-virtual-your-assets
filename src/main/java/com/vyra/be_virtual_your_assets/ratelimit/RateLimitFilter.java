@@ -1,6 +1,6 @@
 package com.vyra.be_virtual_your_assets.ratelimit;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.constant.ErrorConstant;
 import com.vyra.be_virtual_your_assets.dto.BaseResponse;
 import com.vyra.be_virtual_your_assets.util.ApiLocale;
@@ -25,7 +25,7 @@ import java.util.Map;
  * (login, OTP, PIN reset, registration, token refresh). Runs before authentication.
  * Counters are shared by all backend instances through {@code DatabaseRateLimiter}.
  * The client address is {@code request.getRemoteAddr()}, which is the real client when the
- * container is configured with {@code server.forward-headers-strategy=native}.
+ * container is configured with {@code server.request.header.forwarded.strategy=WEB_SERVER}.
  */
 @Component
 @Slf4j
