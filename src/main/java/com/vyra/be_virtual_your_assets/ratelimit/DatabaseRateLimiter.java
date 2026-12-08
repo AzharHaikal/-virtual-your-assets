@@ -1,7 +1,6 @@
 package com.vyra.be_virtual_your_assets.ratelimit;
 
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.dao.DataAccessException;
 import org.springframework.jdbc.core.JdbcTemplate;
@@ -46,7 +45,6 @@ public class DatabaseRateLimiter implements RateLimiter {
     private final InMemoryRateLimiter fallback = new InMemoryRateLimiter();
     private final AtomicLong calls = new AtomicLong();
 
-    @Autowired
     public DatabaseRateLimiter(JdbcTemplate jdbcTemplate,
                                @Value("${vyra.security.rate-limit.store:database}") String store) {
         this.jdbcTemplate = jdbcTemplate;

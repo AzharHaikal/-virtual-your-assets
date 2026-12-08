@@ -18,6 +18,13 @@ spring:
   application:
     name: VIRTUAL_YOUR_ASSET
 
+  # Java 25 virtual threads for request handling, @Async and @Scheduled work: a blocked JDBC/HTTP call
+  # no longer holds a platform thread (JDK 24+ also unpins synchronized blocks). The DB pool still caps
+  # concurrent queries (DB_POOL_SIZE).
+  threads:
+    virtual:
+      enabled: ${VYRA_VIRTUAL_THREADS:true}
+
   # API message texts: messages.properties (English) and messages_id.properties (Accept-Language: id).
   # Never fall back to the server's own locale: a machine set to Indonesian must still answer English.
   messages:

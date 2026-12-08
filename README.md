@@ -60,12 +60,12 @@
 
 | Komponen | Teknologi | Versi |
 |---|---|---|
-| Framework | Spring Boot | 3.5.8 |
-| Language | Java | 17 |
-| Database | PostgreSQL | — |
+| Framework | Spring Boot | 4.2.0 |
+| Language | Java (virtual threads) | 25 LTS |
+| Database | PostgreSQL | 17 |
 | ORM | Spring Data JPA + Hibernate | — |
-| Security | Spring Security (Stateless) | 6.5.4 |
-| Migration | Flyway | — |
+| Security | Spring Security (Stateless) | 7.2 |
+| Migration | Flyway | 12 |
 | Email | Spring Boot Mail | — |
 | Enkripsi Saldo | AES-256-GCM (`CryptoService`) | — |
 | Hash PIN | BCryptPasswordEncoder | — |
@@ -371,8 +371,8 @@ crypto:
 ## 🚀 Cara Menjalankan Lokal
 
 ### Prasyarat
-- Java 17
-- Maven 3.9+
+- Java 25 (LTS)
+- Maven 3.9.16+
 - PostgreSQL (running lokal atau Docker)
 
 ### 1. Clone Repository
@@ -463,10 +463,10 @@ preparation → check-branch → unit-test → code-build
 
 | Stage | Job | Image | Deskripsi |
 |---|---|---|---|
-| `preparation` | `prep-work` | `maven:3.9.6-eclipse-temurin-17` | Validasi Maven tersedia |
+| `preparation` | `prep-work` | `maven:3.9.16-eclipse-temurin-25` | Validasi Maven tersedia |
 | `check-branch` | `branch-check` | `alpine:latest` | Log nama branch aktif |
-| `unit-test` | `run-tests` | `maven:3.9.6-eclipse-temurin-17` | Jalankan `mvn test`, simpan Surefire Reports sebagai artifact |
-| `code-build` | `build-jar` | `maven:3.9.6-eclipse-temurin-17` | Build JAR (`-DskipTests`), simpan sebagai artifact |
+| `unit-test` | `run-tests` | `maven:3.9.16-eclipse-temurin-25` | Jalankan `mvn test`, simpan Surefire Reports sebagai artifact |
+| `code-build` | `build-jar` | `maven:3.9.16-eclipse-temurin-25` | Build JAR (`-DskipTests`), simpan sebagai artifact |
 
 **Rules:** Pipeline hanya berjalan pada branch `main` atau saat `merge_request_event`.
 

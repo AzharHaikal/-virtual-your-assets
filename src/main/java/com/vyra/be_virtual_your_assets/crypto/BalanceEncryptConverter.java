@@ -2,17 +2,17 @@ package com.vyra.be_virtual_your_assets.crypto;
 
 import jakarta.persistence.AttributeConverter;
 import jakarta.persistence.Converter;
-import org.springframework.beans.factory.annotation.Autowired;
+import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Component;
 
 import java.math.BigDecimal;
 
 @Component
 @Converter
+@RequiredArgsConstructor
 public class BalanceEncryptConverter implements AttributeConverter<BigDecimal, String> {
 
-    @Autowired
-    private CryptoService cryptoService;
+    private final CryptoService cryptoService;
 
     @Override
     public String convertToDatabaseColumn(BigDecimal attribute) {

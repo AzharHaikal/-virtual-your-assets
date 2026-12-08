@@ -10,7 +10,7 @@
 	</parent>
 	<groupId>com.vyra</groupId>
 	<artifactId>be-virtual-your-assets</artifactId>
-	<version>2.0.0</version>
+	<version>3.0.0</version>
 	<name>Virtual Your Asset</name>
 	<description>Project Virtual Your Asset</description>
 	<url/>
@@ -28,7 +28,8 @@
 	</scm>
 
 	<properties>
-		<java.version>17</java.version>
+		<java.version>25</java.version>
+		<lombok.version>1.18.48</lombok.version>
 		<!-- Spring Boot 4.2.0 (2026-12-08 security upgrade): fixes CVE-2026-59414 (security rule bypass,
 		     3.5.x has no open-source fix). It manages commons-lang3 3.21.0, Jackson 3.1.8 / 2.21.8,
 		     Tomcat 11.0.27 and pgjdbc 42.7.14, so the old version overrides are gone. -->
@@ -71,7 +72,7 @@
 		<dependency>
 			<groupId>org.projectlombok</groupId>
 			<artifactId>lombok</artifactId>
-			<version>1.18.48</version>
+			<version>${lombok.version}</version>
 			<scope>provided</scope>
 		</dependency>
 		<dependency>
@@ -196,12 +197,39 @@
 	<build>
 		<plugins>
 			<plugin>
+				<!-- JDK 23+ no longer runs annotation processors found on the classpath: Lombok is declared here. -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<annotationProcessorPaths>
+						<path>
+							<groupId>org.projectlombok</groupId>
+							<artifactId>lombok</artifactId>
+							<version>${lombok.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<plugin>
+				<!-- Sets ${org.mockito:mockito-core:jar} (path of the Mockito jar) for the surefire argLine. -->
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-dependency-plugin</artifactId>
+				<executions>
+					<execution>
+						<goals>
+							<goal>properties</goal>
+						</goals>
+					</execution>
+				</executions>
+			</plugin>
+			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
 				<!-- Version from Spring Boot. -->
 				<configuration>
 					<!-- Same zone as production (VirtualYourAssetApplication.main forces UTC). -->
-					<argLine>@{argLine} -Duser.timezone=UTC</argLine>
+					<!-- Mockito as a Java agent: JDK 21+ warns about (and future JDKs refuse) self-attaching agents. -->
+					<argLine>@{argLine} "-javaagent:${org.mockito:mockito-core:jar}" -Duser.timezone=UTC</argLine>
 					<!-- Surefire's defaults plus *IT: the integration tests skip themselves unless
 					     -Dvyra.it.db=true, so "mvn test -Dvyra.it.db=true" now really runs them. -->
 					<includes>

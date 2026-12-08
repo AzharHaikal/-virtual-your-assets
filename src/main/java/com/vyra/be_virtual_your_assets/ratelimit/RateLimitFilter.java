@@ -10,7 +10,6 @@ import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -52,7 +51,6 @@ public class RateLimitFilter extends OncePerRequestFilter {
     private final ObjectMapper objectMapper;
     private final boolean enabled;
 
-    @Autowired
     public RateLimitFilter(RateLimiter limiter,
                            ObjectMapper objectMapper,
                            @Value("${vyra.security.rate-limit.enabled:true}") boolean enabled) {
