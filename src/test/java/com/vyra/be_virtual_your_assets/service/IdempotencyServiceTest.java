@@ -1,7 +1,6 @@
 package com.vyra.be_virtual_your_assets.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.constant.ErrorConstant;
 import com.vyra.be_virtual_your_assets.dto.BaseResponse;
 import com.vyra.be_virtual_your_assets.dto.transaction.CreateTransactionResponse;
@@ -44,7 +43,7 @@ class IdempotencyServiceTest {
 
     @Mock private IdempotencyKeyRepository repository;
 
-    private final ObjectMapper objectMapper = new ObjectMapper().registerModule(new JavaTimeModule());
+    private final ObjectMapper objectMapper = new ObjectMapper();
     private IdempotencyService service;
     private final AtomicInteger runs = new AtomicInteger();
 
