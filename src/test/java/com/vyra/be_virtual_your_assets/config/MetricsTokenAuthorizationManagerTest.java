@@ -13,9 +13,9 @@ class MetricsTokenAuthorizationManagerTest {
     void onlyTheConfiguredToken_opensTheMetrics() {
         MetricsTokenAuthorizationManager manager = new MetricsTokenAuthorizationManager("s3cret");
 
-        assertThat(manager.check(() -> null, context("s3cret")).isGranted()).isTrue();
-        assertThat(manager.check(() -> null, context("wrong")).isGranted()).isFalse();
-        assertThat(manager.check(() -> null, context(null)).isGranted()).isFalse();
+        assertThat(manager.authorize(() -> null, context("s3cret")).isGranted()).isTrue();
+        assertThat(manager.authorize(() -> null, context("wrong")).isGranted()).isFalse();
+        assertThat(manager.authorize(() -> null, context(null)).isGranted()).isFalse();
     }
 
     @Test
@@ -23,7 +23,7 @@ class MetricsTokenAuthorizationManagerTest {
         MetricsTokenAuthorizationManager manager = new MetricsTokenAuthorizationManager("");
 
         assertThat(manager.matches("")).isFalse();
-        assertThat(manager.check(() -> null, context("anything")).isGranted()).isFalse();
+        assertThat(manager.authorize(() -> null, context("anything")).isGranted()).isFalse();
     }
 
     private static RequestAuthorizationContext context(String token) {

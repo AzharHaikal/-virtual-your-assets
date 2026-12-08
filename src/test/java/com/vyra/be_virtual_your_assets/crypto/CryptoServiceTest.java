@@ -1,7 +1,6 @@
 package com.vyra.be_virtual_your_assets.crypto;
 
 import org.junit.jupiter.api.Test;
-import org.springframework.test.util.ReflectionTestUtils;
 
 import java.math.BigDecimal;
 
@@ -65,8 +64,7 @@ class CryptoServiceTest {
 
     @Test
     void converter_realRoundTrip_shouldPreserveScale() {
-        BalanceEncryptConverter converter = new BalanceEncryptConverter();
-        ReflectionTestUtils.setField(converter, "cryptoService", cryptoService);
+        BalanceEncryptConverter converter = new BalanceEncryptConverter(cryptoService);
 
         String stored = converter.convertToDatabaseColumn(new BigDecimal("42.10"));
 

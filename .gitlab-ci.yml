@@ -14,7 +14,7 @@ variables:
 
 prep-work:
   stage: preparation
-  image: maven:3.9.6-eclipse-temurin-17
+  image: maven:3.9.16-eclipse-temurin-25
   script:
     - mvn --version
   rules:
@@ -32,7 +32,7 @@ branch-check:
 
 run-tests:
   stage: unit-test
-  image: maven:3.9.6-eclipse-temurin-17
+  image: maven:3.9.16-eclipse-temurin-25
   script:
     - mvn test
   artifacts:
@@ -49,7 +49,7 @@ run-tests:
 # check cross-account access, security hardening and concurrency (wallet, OTP attempts, edits) on a real DB.
 integration-test:
   stage: unit-test
-  image: maven:3.9.6-eclipse-temurin-17
+  image: maven:3.9.16-eclipse-temurin-25
   services:
     - name: postgres:17-alpine
       alias: postgres
@@ -76,7 +76,7 @@ integration-test:
 
 build-jar:
   stage: code-build
-  image: maven:3.9.6-eclipse-temurin-17
+  image: maven:3.9.16-eclipse-temurin-25
   script:
     - mvn package -DskipTests=true
   artifacts:

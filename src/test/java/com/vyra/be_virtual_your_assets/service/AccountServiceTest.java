@@ -1,6 +1,6 @@
 package com.vyra.be_virtual_your_assets.service;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.constant.ActivationEvent;
 import com.vyra.be_virtual_your_assets.constant.AppLanguage;
 import com.vyra.be_virtual_your_assets.constant.AppModule;
