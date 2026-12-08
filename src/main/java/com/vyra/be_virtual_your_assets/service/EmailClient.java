@@ -4,7 +4,6 @@ import com.vyra.be_virtual_your_assets.constant.ErrorConstant;
 import com.vyra.be_virtual_your_assets.exception.BusinessException;
 import jakarta.mail.internet.MimeMessage;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.ClassPathResource;
 import org.springframework.http.MediaType;
@@ -53,7 +52,6 @@ public class EmailClient {
     private final String fromName;
     private final String logoUrl;
 
-    @Autowired
     public EmailClient(JavaMailSender mailSender,
                        RestClient.Builder restClientBuilder,
                        @Value("${vyra.mail.provider:smtp}") String provider,

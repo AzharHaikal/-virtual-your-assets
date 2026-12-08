@@ -79,7 +79,7 @@ class GlobalExceptionHandlerTest {
     // =========================================================================
     @Test
     void handleNoResource_shouldReturn404InsteadOf500() {
-        NoResourceFoundException ex = new NoResourceFoundException(org.springframework.http.HttpMethod.GET, "swagger-ui.html");
+        NoResourceFoundException ex = new NoResourceFoundException(org.springframework.http.HttpMethod.GET, "/swagger-ui.html", "swagger-ui.html");
 
         ResponseEntity<BaseResponse<Void>> response = handler.handleNoResource(ex);
 

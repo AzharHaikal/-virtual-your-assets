@@ -79,7 +79,7 @@ public class AdminActivityService {
     }
 
     /**
-     * The client address as resolved by the container: with {@code server.forward-headers-strategy=native}
+     * The client address as resolved by the container: with {@code server.request.header.forwarded.strategy=WEB_SERVER}
      * Tomcat takes it from X-Forwarded-For only when the request came through a trusted proxy. Reading the
      * header here would let any client write an address of its choice into the audit trail.
      */

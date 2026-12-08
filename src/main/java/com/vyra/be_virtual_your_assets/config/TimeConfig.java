@@ -1,13 +1,13 @@
 package com.vyra.be_virtual_your_assets.config;
 
-import com.fasterxml.jackson.core.JsonGenerator;
-import com.fasterxml.jackson.databind.JsonSerializer;
-import com.fasterxml.jackson.databind.SerializerProvider;
-import org.springframework.boot.autoconfigure.jackson.Jackson2ObjectMapperBuilderCustomizer;
+import org.springframework.boot.jackson.autoconfigure.JsonMapperBuilderCustomizer;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import tools.jackson.core.JsonGenerator;
+import tools.jackson.databind.SerializationContext;
+import tools.jackson.databind.ValueSerializer;
+import tools.jackson.databind.module.SimpleModule;
 
-import java.io.IOException;
 import java.time.Clock;
 import java.time.LocalDateTime;
 import java.time.ZoneOffset;
@@ -26,14 +26,16 @@ public class TimeConfig {
     }
 
     @Bean
-    public Jackson2ObjectMapperBuilderCustomizer utcLocalDateTimeSerializer() {
-        return builder -> builder.serializerByType(LocalDateTime.class, new UtcLocalDateTimeSerializer());
+    public JsonMapperBuilderCustomizer utcLocalDateTimeSerializer() {
+        return builder -> builder.addModule(
+                new SimpleModule("vyra-utc-local-date-time")
+                        .addSerializer(LocalDateTime.class, new UtcLocalDateTimeSerializer()));
     }
 
     /** {@code 2026-10-22T01:30:00Z}: the value is a UTC instant (the application runs in UTC). */
-    static class UtcLocalDateTimeSerializer extends JsonSerializer<LocalDateTime> {
+    static class UtcLocalDateTimeSerializer extends ValueSerializer<LocalDateTime> {
         @Override
-        public void serialize(LocalDateTime value, JsonGenerator gen, SerializerProvider serializers) throws IOException {
+        public void serialize(LocalDateTime value, JsonGenerator gen, SerializationContext context) {
             gen.writeString(value.atOffset(ZoneOffset.UTC).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME));
         }
     }
