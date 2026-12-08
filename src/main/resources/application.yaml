@@ -8,11 +8,22 @@ server:
   port: ${PORT:8000}
   # Behind a reverse proxy (Render, nginx, ...) the real client address comes from X-Forwarded-For.
   # Rate limiting keys on it; without this every client would share the proxy's address.
-  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:native}
+  # Spring Boot 4.2 name of server.forward-headers-strategy: WEB_SERVER (was "native"), FRAMEWORK or NONE.
+  request:
+    header:
+      forwarded:
+        strategy: ${FORWARD_HEADERS_STRATEGY:WEB_SERVER}
 
 spring:
   application:
     name: VIRTUAL_YOUR_ASSET
+
+  # Java 25 virtual threads for request handling, @Async and @Scheduled work: a blocked JDBC/HTTP call
+  # no longer holds a platform thread (JDK 24+ also unpins synchronized blocks). The DB pool still caps
+  # concurrent queries (DB_POOL_SIZE).
+  threads:
+    virtual:
+      enabled: ${VYRA_VIRTUAL_THREADS:true}
 
   # API message texts: messages.properties (English) and messages_id.properties (Accept-Language: id).
   # Never fall back to the server's own locale: a machine set to Indonesian must still answer English.
@@ -70,6 +81,9 @@ spring:
 
   jackson:
     time-zone: UTC
+    # Spring Boot 4 uses Jackson 3. Keep the JSON exactly as before (Boot's Jackson 2 defaults: field
+    # order, null for primitives, ...) so the mobile app and portal see no change.
+    use-jackson2-defaults: true
 
   mail:
     host: smtp.gmail.com
@@ -94,7 +108,8 @@ logging:
 
 management:
   tracing:
-    enabled: true
+    export:
+      enabled: true
     sampling:
       probability: 1.0
   endpoints:

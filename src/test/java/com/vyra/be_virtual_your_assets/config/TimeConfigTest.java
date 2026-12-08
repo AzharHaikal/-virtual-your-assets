@@ -1,8 +1,8 @@
 package com.vyra.be_virtual_your_assets.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.databind.json.JsonMapper;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.converter.json.Jackson2ObjectMapperBuilder;
 
 import java.time.Clock;
 import java.time.LocalDateTime;
@@ -17,7 +17,7 @@ class TimeConfigTest {
 
     @Test
     void localDateTime_isWrittenAsUtcInstant() throws Exception {
-        Jackson2ObjectMapperBuilder builder = new Jackson2ObjectMapperBuilder();
+        JsonMapper.Builder builder = JsonMapper.builder();
         timeConfig.utcLocalDateTimeSerializer().customize(builder);
         ObjectMapper mapper = builder.build();
 

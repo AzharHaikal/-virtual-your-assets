@@ -1,9 +1,9 @@
 package com.vyra.be_virtual_your_assets.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.core.type.TypeReference;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.core.type.TypeReference;
+import tools.jackson.databind.cfg.EnumFeature;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.constant.ActivationEvent;
 import com.vyra.be_virtual_your_assets.constant.AppCurrency;
 import com.vyra.be_virtual_your_assets.constant.AppModule;
@@ -226,9 +226,9 @@ public class AccountService {
         try {
             // Cards that were removed later (e.g. QUICK_ACTIONS) are read as null and skipped.
             return objectMapper.readerFor(new TypeReference<List<DashboardCardSetting>>() { })
-                    .with(DeserializationFeature.READ_UNKNOWN_ENUM_VALUES_AS_NULL)
+                    .with(EnumFeature.READ_UNKNOWN_ENUM_VALUES_AS_NULL)
                     .readValue(json);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             // A layout the app cannot use: fall back to the default one.
             return List.of();
         }
@@ -237,7 +237,7 @@ public class AccountService {
     private String writeLayout(List<DashboardCardSetting> layout) {
         try {
             return objectMapper.writeValueAsString(layout);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("Dashboard layout is not serialisable", e);
         }
     }

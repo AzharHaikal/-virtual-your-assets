@@ -1,8 +1,8 @@
 package com.vyra.be_virtual_your_assets.service;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JavaType;
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.JavaType;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.constant.ErrorConstant;
 import com.vyra.be_virtual_your_assets.dto.BaseResponse;
 import com.vyra.be_virtual_your_assets.entity.IdempotencyKey;
@@ -84,7 +84,7 @@ public class IdempotencyService {
         JavaType type = objectMapper.getTypeFactory().constructParametricType(BaseResponse.class, dataType);
         try {
             return objectMapper.readValue(existing.getResponseBody(), type);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("Stored idempotent response cannot be read", e);
         }
     }
@@ -92,7 +92,7 @@ public class IdempotencyService {
     private String toJson(Object value) {
         try {
             return objectMapper.writeValueAsString(value);
-        } catch (JsonProcessingException e) {
+        } catch (JacksonException e) {
             throw new IllegalStateException("Cannot serialize for idempotency", e);
         }
     }

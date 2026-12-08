@@ -1,6 +1,6 @@
 package com.vyra.be_virtual_your_assets.security.filter;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import com.vyra.be_virtual_your_assets.constant.ErrorConstant;
 import com.vyra.be_virtual_your_assets.constant.SystemConfigKey;
 import com.vyra.be_virtual_your_assets.dto.BaseResponse;
