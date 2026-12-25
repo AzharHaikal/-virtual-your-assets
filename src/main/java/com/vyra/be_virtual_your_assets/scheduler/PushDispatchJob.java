@@ -58,8 +58,7 @@ public class PushDispatchJob {
 
     /** @return deliveries handled (sent, skipped, rescheduled or failed) */
     public int run(LocalDateTime nowUtc) {
-        List<NotificationDelivery> due = deliveryRepository.findDue(DeliveryStatus.PENDING, nowUtc,
-                PageRequest.of(0, BATCH_SIZE));
+        List<NotificationDelivery> due = deliveryRepository.findDuePending(nowUtc, PageRequest.of(0, BATCH_SIZE));
         for (NotificationDelivery delivery : due) {
             try {
                 dispatch(delivery, nowUtc);
