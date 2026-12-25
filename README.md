@@ -60,7 +60,7 @@
 
 | Komponen | Teknologi | Versi |
 |---|---|---|
-| Framework | Spring Boot | 4.2.0 |
+| Framework | Spring Boot (Tomcat 11.0.30) | 4.2.1 |
 | Language | Java (virtual threads) | 25 LTS |
 | Database | PostgreSQL | 17 |
 | ORM | Spring Data JPA + Hibernate | — |
@@ -70,9 +70,9 @@
 | Enkripsi Saldo | AES-256-GCM (`CryptoService`) | — |
 | Hash PIN | BCryptPasswordEncoder | — |
 | Tracing | Micrometer + Brave | — |
-| Utility | Apache Commons Lang3 | 3.14.0 |
-| Boilerplate | Lombok | 1.18.32 |
-| Build Tool | Maven | 3.9.6 |
+| Utility | Apache Commons Lang3 | 3.21.0 |
+| Boilerplate | Lombok | 1.18.48 |
+| Build Tool | Maven | 3.9.16 |
 | Testing | JUnit 5 + Mockito | — |
 | CI/CD | GitLab CI | — |
 | Container | Docker (eclipse-temurin:17-jdk-alpine) | — |

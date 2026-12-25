@@ -153,7 +153,7 @@ class PushDispatchJobTest {
         broken.setId("d-0");
         broken.setNotificationId("n-broken");
         when(notificationRepository.findById("n-broken")).thenThrow(new IllegalStateException("db"));
-        when(deliveryRepository.findDue(eq(DeliveryStatus.PENDING), eq(NOW), any())).thenReturn(List.of(broken, delivery));
+        when(deliveryRepository.findDuePending(eq(NOW), any())).thenReturn(List.of(broken, delivery));
         when(tokenRepository.findByMemberId("m-1")).thenReturn(List.of());
 
         assertThat(job.run(NOW)).isEqualTo(2);
